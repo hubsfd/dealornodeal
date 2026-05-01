@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal or No Deal: Close It or Lose It | HUB International</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#0d2040 0%,#142d52 50%,#0d2040 100%);color:#fff;min-height:100vh;overflow-x:hidden}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,188,212,.2)}50%{box-shadow:0 0 40px rgba(0,188,212,.4)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+button{cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+button:hover{transform:scale(1.03)}
+button:active{transform:scale(.98)}
+
+.header{text-align:center;margin-bottom:18px;animation:slideUp .6s ease-out}
+.hub-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+.hub-logo-circle{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#0072ce 0%,#00bcd4 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0,188,212,.3)}
+.hub-logo-inner{width:20px;height:20px;border-radius:50%;background:#0a1628}
+.hub-logo-text{font-size:42px;font-weight:900;color:#e8f4f8;letter-spacing:4px}
+.header h1{font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#00bcd4,#4dd9e8,#0072ce,#00bcd4);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+.header .subtitle{font-size:14px;color:#5a8fa8;letter-spacing:2px;margin-top:2px}
+.header .powered{font-size:11px;color:#3a6a82;margin-top:4px;letter-spacing:1px}
+
+.scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.team-card{background:rgba(0,114,206,.15);border:2px solid rgba(0,188,212,.35);border-radius:16px;padding:20px 10px;text-align:center;transition:border-color .3s,background .3s}
+.team-card:hover{border-color:rgba(0,188,212,.7);background:rgba(0,114,206,.22)}
+.team-name{font-size:17px;color:#e0f4ff;font-weight:800;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase}
+.team-score{font-size:72px;font-weight:900;color:#ffffff;cursor:pointer;transition:color .2s;line-height:1.1;text-shadow:0 0 30px rgba(0,188,212,.5)}
+.team-score:hover{color:#4dd9e8}
+.score-input{width:110px;font-size:60px;font-weight:800;text-align:center;background:rgba(0,114,206,.2);border:3px solid #00bcd4;border-radius:10px;color:#fff;outline:none;font-family:inherit}
+.score-btns{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.score-btn{width:42px;height:42px;border-radius:9px;border:none;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.score-btn.minus{background:rgba(239,68,68,.3);color:#ff6b6b}
+.score-btn.plus{background:rgba(0,188,212,.25);color:#00e5ff}
+.score-btn.plus5{background:rgba(0,114,206,.3);color:#4dd9e8;font-size:14px}
+
+.timer-section{text-align:center;margin-bottom:20px}
+.timer-display{font-size:clamp(64px,8vw,90px);font-weight:900;font-family:'Courier New',monospace;transition:color .3s;line-height:1.1;text-shadow:0 0 40px currentColor}
+.timer-display.warning{color:#ff4444;animation:pulse 1s infinite}
+.timer-display.normal{color:#00e5ff}
+.timer-display.idle{color:#1e3a5f}
+.timer-presets{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.timer-btn{padding:9px 18px;border-radius:8px;border:2px solid rgba(0,188,212,.35);background:rgba(0,114,206,.15);color:#a0e8f8;font-size:14px;font-weight:700}
+.timer-btn:hover{background:rgba(0,114,206,.3);border-color:rgba(0,188,212,.6)}
+.timer-btn.pause{border-color:rgba(0,188,212,.6);background:rgba(0,188,212,.18);color:#00e5ff}
+.timer-btn.stop{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12);color:#ff6b6b}
+.timer-popup-btn{padding:10px 22px;border-radius:10px;border:2px solid #f59e0b;background:rgba(245,158,11,.12);color:#f59e0b;font-size:14px;font-weight:700;margin-left:4px}
+
+.rounds-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.round-card{border:2px solid transparent;border-radius:14px;padding:14px 8px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .3s;cursor:default}
+.round-icon{font-size:28px;margin-bottom:4px}
+.round-label{font-size:10px;color:#5a8fa8;font-weight:600;letter-spacing:1px}
+.round-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3;margin-top:2px}
+.round-sub{font-size:10px;color:#5a8fa8;margin-top:2px}
+
+.bottom-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.banker-btn{padding:11px 24px;border-radius:12px;border:2px solid #00bcd4;background:linear-gradient(135deg,rgba(0,188,212,.12),rgba(0,114,206,.06));color:#00bcd4;font-size:15px;font-weight:700;letter-spacing:1px;animation:glow 3s infinite}
+.steal-btn{padding:11px 24px;border-radius:12px;border:2px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));color:#f59e0b;font-size:15px;font-weight:700;letter-spacing:1px}
+.reaction-btn{padding:11px 18px;border-radius:12px;border:1px solid rgba(0,188,212,.15);background:rgba(0,114,206,.06);font-size:20px}
+.reaction-btn:hover{background:rgba(0,114,206,.12);border-color:rgba(0,188,212,.3)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,.92);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;animation:fadeIn .3s}
+.modal-box{background:linear-gradient(135deg,#0e2240,#132d4f);border:2px solid #00bcd4;border-radius:22px;padding:36px;max-width:720px;width:100%;text-align:center;animation:scaleIn .3s ease-out;max-height:90vh;overflow-y:auto}
+.modal-close{margin-top:20px;padding:10px 34px;border-radius:10px;border:1px solid #00bcd4;background:transparent;color:#00bcd4;font-size:14px;font-weight:600}
+
+.reaction-reveal{text-align:center}
+.reaction-emoji{font-size:clamp(80px,15vw,140px);animation:scaleIn .4s ease-out}
+.reaction-text{font-size:clamp(22px,3.5vw,32px);font-weight:700;color:#fff;max-width:500px;margin:16px auto 0}
+.reaction-hint{font-size:16px;margin-top:14px}
+
+.round-detail{max-width:800px;margin:0 auto;padding:24px 20px}
+.back-btn{padding:8px 18px;border-radius:8px;border:1px solid rgba(0,188,212,.25);background:transparent;color:#7ec8db;font-size:13px;margin-bottom:16px}
+.back-btn:hover{background:rgba(0,114,206,.1)}
+.rd-icon{font-size:48px;margin-bottom:4px}
+.rd-label{font-size:13px;color:#5a8fa8;letter-spacing:2px}
+.rd-title{font-size:clamp(24px,3.5vw,34px);font-weight:800;margin:4px 0}
+.rd-sub{color:#5a8fa8;font-size:15px;margin-bottom:20px}
+.step-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.step-num{min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.step-text{font-size:16px;line-height:1.5;padding-top:4px}
+.step-text.highlight{color:#00bcd4;font-weight:700}
+.rd-actions{display:flex;justify-content:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.rd-btn{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600}
+
+.lightning{min-height:100vh;background:linear-gradient(135deg,#0a1628,#0e2240,#0a1628);padding:20px;display:flex;flex-direction:column}
+.lq-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.lq-progress{height:4px;background:rgba(0,188,212,.1);border-radius:2px;margin-bottom:20px}
+.lq-bar{height:100%;background:linear-gradient(90deg,#0072ce,#00bcd4);border-radius:2px;transition:width .5s}
+.lq-question{background:rgba(0,114,206,.08);border:1px solid rgba(0,188,212,.15);border-radius:16px;padding:22px 26px;margin-bottom:16px}
+.lq-question p{font-size:clamp(17px,2.3vw,22px);font-weight:600;line-height:1.5;color:#e8f4f8}
+.lq-option{padding:14px 18px;border-radius:12px;font-size:16px;line-height:1.4;margin-bottom:8px;transition:all .4s}
+.lq-option.neutral{background:rgba(0,114,206,.06);border:1px solid rgba(0,188,212,.12);color:#c0dfe8}
+.lq-option.correct{background:rgba(0,188,212,.12);border:2px solid #00bcd4;color:#4dd9e8}
+.lq-option.wrong{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.12);color:#5a7a8a}
+.lq-explain{background:rgba(0,188,212,.08);border:1px solid rgba(0,188,212,.2);border-radius:12px;padding:14px 18px;margin-bottom:12px;animation:slideUp .3s}
+.lq-explain .label{font-size:12px;font-weight:700;color:#00bcd4;margin-bottom:4px;letter-spacing:1px}
+.lq-explain .text{font-size:15px;color:#a0c4d0;line-height:1.5}
+.lq-actions{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.lq-btn{padding:12px 36px;border-radius:12px;border:none;font-size:17px;font-weight:700;letter-spacing:1px}
+.lq-btn.reveal{background:linear-gradient(135deg,#0072ce,#00bcd4);color:#fff}
+.lq-btn.next{background:linear-gradient(135deg,#00bcd4,#4dd9e8);color:#0a1628}
+.lq-btn.done{background:linear-gradient(135deg,#0072ce,#00bcd4);color:#fff}
+
+.finale{min-height:100vh;background:linear-gradient(135deg,#0a1628,#0e2240,#0a1628);padding:30px;text-align:center}
+.finale-icon{font-size:56px;margin-bottom:4px;animation:scaleIn .5s}
+.finale h1{font-size:clamp(28px,4.5vw,40px);font-weight:800;background:linear-gradient(90deg,#00bcd4,#4dd9e8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
+.finale .sub{color:#5a8fa8;margin-bottom:28px;font-size:14px}
+.standings{max-width:520px;margin:0 auto}
+.standing-row{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;margin-bottom:8px;border-radius:14px;animation:slideUp .4s ease-out}
+.standing-row.first{background:linear-gradient(90deg,rgba(0,188,212,.15),rgba(0,114,206,.06));border:2px solid #00bcd4;transform:scale(1.04)}
+.standing-row.other{background:rgba(0,114,206,.05);border:1px solid rgba(0,188,212,.08)}
+.standing-left{display:flex;align-items:center;gap:12px}
+.standing-rank{font-size:22px;font-weight:800;min-width:34px}
+.standing-name{font-size:17px;font-weight:600}
+.standing-score{font-size:28px;font-weight:800}
+.awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px;margin:32px auto 0}
+.award-card{background:rgba(0,114,206,.06);border:1px solid rgba(0,188,212,.1);border-radius:12px;padding:12px;text-align:center}
+.award-icon{font-size:26px;margin-bottom:4px}
+.award-name{font-size:11px;color:#5a8fa8;font-weight:600}
+.banker-final{margin-top:32px;padding:24px;border:2px solid #00bcd4;border-radius:16px;max-width:600px;margin-left:auto;margin-right:auto}
+.banker-final .label{font-size:12px;color:#5a8fa8;letter-spacing:2px;margin-bottom:8px}
+.banker-final .quote{font-size:17px;line-height:1.7;color:#a0c4d0;font-style:italic}
+.banker-final .tagline{font-size:24px;font-weight:800;color:#00bcd4;margin-top:12px;letter-spacing:3px}
+
+.float-timer{position:fixed;bottom:20px;right:20px;background:rgba(4,13,26,.97);border-radius:16px;padding:14px 28px;font-size:54px;font-weight:900;font-family:'Courier New',monospace;box-shadow:0 8px 40px rgba(0,0,0,.7);z-index:100;text-align:center;min-width:200px}
+.float-timer.warning{border:3px solid #ff4444;color:#ff4444;animation:pulse 1s infinite}
+.float-timer.normal{border:3px solid #00e5ff;color:#00e5ff}
+.float-timer-btns{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.float-timer-btns button{font-size:13px;padding:4px 12px;border-radius:6px;border:2px solid rgba(0,188,212,.35);background:transparent;color:#a0e8f8;font-weight:700}
+
+.hub-footer{position:fixed;bottom:10px;left:14px;display:flex;align-items:center;gap:7px;opacity:.3;z-index:10}
+.hub-footer-circle{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#0072ce,#00bcd4);display:flex;align-items:center;justify-content:center}
+.hub-footer-inner{width:7px;height:7px;border-radius:50%;background:#0a1628}
+.hub-footer-text{font-size:12px;font-weight:800;color:#e8f4f8;letter-spacing:2px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;text-align:left}
+.scenario-card{background:rgba(0,114,206,.06);border:1px solid rgba(0,188,212,.12);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.4}
+.scenario-card .sc-team{font-weight:700;color:#00bcd4;font-size:11px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.scenario-card .sc-line{color:#a0c4d0;font-style:italic}
+
+@media(max-width:768px){
+  .scoreboard{grid-template-columns:repeat(3,1fr)}
+  .rounds-grid{grid-template-columns:repeat(3,1fr)}
+  .awards-grid{grid-template-columns:repeat(2,1fr)}
+  .scenario-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hub-footer"><div class="hub-footer-circle"><div class="hub-footer-inner"></div></div><div class="hub-footer-text">HUB</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+
+const TEAMS=["The Closers","Boom Shaka Laka","Team Boundaryless"];
+
+const ROUNDS=[
+  {id:1,name:"Do Your Homework",subtitle:"Pre-Meeting Research",icon:"📚",color:"#0072ce"},
+  {id:2,name:"Open Strong",subtitle:"The First 3 Minutes",icon:"🎤",color:"#00bcd4"},
+  {id:3,name:"The Curveball",subtitle:"Mid-Meeting Objections",icon:"⚡",color:"#ef4444"},
+  {id:4,name:"Close the Meeting",subtitle:"Earning the Next Step",icon:"🤝",color:"#4dd9e8"},
+  {id:5,name:"Your Real Deal",subtitle:"Take It Home",icon:"💼",color:"#0072ce"},
+];
+
+const R3_OBJECTIONS=[
+  {label:"Skepticism",technique:"Offer Proof",line:"\"How do I know you can actually deliver on that?\""},
+  {label:"Misunderstanding",technique:"Magic Probe",line:"\"Every broker says the same thing.\""},
+  {label:"Drawback",technique:"Resolve or Outweigh",line:"\"This seems too expensive for our needs.\""},
+  {label:"Skepticism",technique:"Offer Proof",line:"\"We\u2019ve been burned by brokers before.\""},
+  {label:"Misunderstanding",technique:"Magic Probe",line:"\"We\u2019re fine where we are.\""},
+  {label:"Drawback",technique:"Resolve or Outweigh",line:"\"We don\u2019t have the time or resources to change right now.\""},
+];
+
+const R3_HIDDEN=[
+  {title:"The Claim Gone Wrong",line:"You're in a first meeting with the owner of a construction company. He suddenly gets heated: \"You want to know why I'm taking this meeting? Last year we had a $300K claim and our broker disappeared. Took three weeks to get a callback. Three weeks! So don't sit here and tell me about relationships and service — I've heard it all before. What are you actually going to DO differently?\""},
+  {title:"The Board Mandate",line:"You're in a great meeting with the CEO of a 200-person company. Things are going well until he says: \"I should tell you — our board just mandated that we cut benefits costs by 15% this year. So if you can't show me how to do that without my employees revolting, I'm not sure what we're talking about.\""},
+  {title:"The Lowball Competitor",line:"The prospect slides a piece of paper across the table and says: \"I got this quote from another broker yesterday. It's 30% less than what we're paying now. Can you beat it?\""},
+];
+
+const R4_STALLS=[
+  {team:"The Closers",line:"\"We've been burned before. I need someone who's actually going to show up.\""},
+  {team:"Book Shaka Laka",line:"\"Send me more information. It's not the right time to move forward.\""},
+  {team:"Team Boundaryless",line:"\"We are considering other brokers.\""},
+];
+
+const R4_SWAP_STALLS=[
+  {team:"The Closers",line:"\"We are considering other brokers.\""},
+  {team:"Book Shaka Laka",line:"\"We've been burned before. I need someone who's actually going to show up.\""},
+  {team:"Team Boundaryless",line:"\"Send me more information. It's not the right time to move forward.\""},
+];
+
+const BANKER_LINES={
+  1:"Nice work. I'll give you your current points and you can move on comfortably. Take the deal.\n\nBut if you say NO DEAL, you have to deliver your outreach hook — the voicemail or email that earns the meeting. 60 seconds. Coaches vote.\n\n• Win the vote → double your points\n• Lose the vote → lose half\n\nThe lesson: Most producers do their homework and then send a generic email. The ones who say 'No Deal' put in the extra work to craft a message that actually earns the meeting.",
+  2:"Your written plan is probably solid. I'll lock those points in for you right now. Take the deal.\n\nBut if you say NO DEAL, one person has to stand up and deliver that opening LIVE — 60 seconds, in character, to the whole room. Coaches pick the top performer.\n\n• Top performer → triples their points\n• Everyone else who risked it → keeps current points\n\nThe lesson: Anyone can write a plan. If you want to win, you get on your feet and practice out loud. That's the difference.",
+  3:"I see it's been a tough morning so far for some of you. I'll give the team in last place 10 points right now to catch up — all you have to do is take the deal and sit the next part out.\n\nBut if you say NO DEAL, you open the hidden briefcase. The toughest objection of the morning. Live. No prep. Worth 20 points if the coaches say they'd move forward.\n\nThe lesson: The Banker offered you a shortcut — a free pass to avoid the hardest conversation. Sound familiar? That's what we do when we avoid the tough prospects or give up after the first brush-off.",
+  4:"Alright, I've been watching. With your current scenario, you know exactly what stall is coming because it's on your card. But in the real world, you don't get to see the objection before it hits you.\n\nHere's my offer — swap your closing stalls. You planned for one thing. You're getting something different. Say yes and you get 10 bonus points just for taking the risk.\n\nIn the real world, the meeting never ends the way you planned. The producers who win are the ones who can adapt in the last 2 minutes, not just the first 2.",
+  5:"All day I've been offering you the easy way out — skip the prep, wing the opener, avoid the hard objection, end with a soft follow-up.\n\nSo here's my final offer: go back to your office and do what you've always done. Take the deal.\n\nOR... say 'No Deal' and fill out this sheet. Write down real names. Real dates. Real commitments. And say No Deal to every excuse that shows up between now and when you pick up that phone.\n\nI've been offering you the easy way out all day. This is the last time I ask.\n\nDeal... or No Deal?"
+};
+
+const REACTION_LABELS={"🟢":"\"Let's get that on the calendar.\"","🟡":"\"Let me think about it.\"","🔴":"\"We're going to pass.\""};
+const REACTION_POINTS={"🟢":"20 points","🟡":"Coach yes = 10 pts / Coach no = 5 pts","🔴":"Coach yes = 5 pts / Coach no = 2 pts + Steal opportunity"};
+
+const ROUND_STEPS={
+  1:[
+    "Each team selects a briefcase with a prospect profile",
+    "⏱ 3 MINUTES — Teams build their pre-meeting research plan",
+    "Each team presents in 1 minute",
+    "Coaches score each team (1–5 scale)",
+    "🎩 BANKER CALLS — offers current points",
+    "NO DEAL teams deliver their outreach hook (60 sec)",
+    "Coaches vote — Win = double pts / Lose = half pts"
+  ],
+  2:[
+    "Each team draws a briefcase with a meeting scenario",
+    "⏱ 5 MINUTES — Teams script their first 3 minutes",
+    "🎩 BANKER CALLS before teams can present — offers 5 pts to lock in",
+    "NO DEAL — one person delivers the opener LIVE (60 sec)",
+    "Coaches pick top performer — winner triples their points",
+    "Everyone else who risked it keeps current points (no penalty)",
+    "Points awarded — Banker delivers lesson"
+  ],
+  3:[
+    "Host rapid-fires 6 objections — 30 sec each",
+    "Teams write responses on whiteboards and hold up",
+    "Steal window after each: +2 if successful / -2 if wrong",
+    "🎩 BANKER CALLS — offers last place team 10 pts to sit out",
+    "NO DEAL — team opens a HIDDEN BRIEFCASE (worth 20 pts)",
+    "Team responds live — 60 seconds, no prep",
+    "Coaches vote: would they move forward? Yes = 20 pts"
+  ],
+  4:[
+    "Each team draws a briefcase with meeting summary + closing stall",
+    "Plan close using Convo Engine steps: Transition → Handle Stall → Propose Next Step → Check Acceptance",
+    "🎩 BANKER CALLS — swap your stall for +10 bonus pts (new stall delivered live by coach)",
+    "One person per team delivers the close LIVE (90 sec)",
+    "Coach (as prospect) delivers the stall",
+    "Producer has 60 seconds to overcome using closing steps",
+    "Coach gives 30-second feedback",
+    "Host reveals reaction team by team using Round 4 Scorer below"
+  ],
+  5:[
+    "🎩 BANKER delivers final speech",
+    "Each person fills out their Deal Sheet",
+    "⏱ 10 MINUTES — Teams collaborate to strengthen each other's sheets",
+    "Coaches collect and score Deal Sheets (1–5 per sheet)",
+    "Deal Sheet totals added to final scoreboard",
+    "Whip-around: everyone stands and says the Banker's deal they're NOT taking",
+    "Host closes: \"The Banker's going to call you every single day. Don't pick up.\""
+  ]
+};
+
+function App(){
+  const[view,setView]=useState("main");
+  const[scores,setScores]=useState([0,0,0]);
+  const[activeRound,setActiveRound]=useState(1);
+  const[timerVisible,setTimerVisible]=useState(false);
+  const[timerPopup,setTimerPopup]=useState(false);
+  const[currentQ,setCurrentQ]=useState(null);
+  const[showAns,setShowAns]=useState(false);
+  const[showBriefcase,setShowBriefcase]=useState(false);
+  const[hiddenIdx,setHiddenIdx]=useState(0);
+  const[showHidden,setShowHidden]=useState(false);
+  const[revealReaction,setRevealReaction]=useState(null);
+  const[r1ScorerVis,setR1ScorerVis]=useState(false);
+  const[r2ScorerVis,setR2ScorerVis]=useState(false);
+  const[r3AScorerVis,setR3AScorerVis]=useState(false);
+  const[r5ScorerVis,setR5ScorerVis]=useState(false);
+  const[spinWinner,setSpinWinner]=useState(null);
+  const[r3ATeam,setR3ATeam]=useState(0);
+  const[r3AStealOpen,setR3AStealOpen]=useState(false);
+  const[r3AFailedTeam,setR3AFailedTeam]=useState(null);
+  const[r1Scores,setR1Scores]=useState([null,null,null]);
+  const[stealVis,setStealVis]=useState(false);
+  const[bankerVis,setBankerVis]=useState(false);
+  const[r4ScorerVis,setR4ScorerVis]=useState(false);
+  const[r4Team,setR4Team]=useState(0);
+  const[r4Reaction,setR4Reaction]=useState(null);
+  const[r4StealActive,setR4StealActive]=useState(false);
+  const[swapActive,setSwapActive]=useState(false);
+  const[editIdx,setEditIdx]=useState(null);
+  const[scoreInput,setScoreInput]=useState("");
+  // Timer stored entirely in refs — no state — so ticking never triggers re-renders
+  const timerSecsRef=useRef(null);
+  const timerRunningRef=useRef(false);
+  const intervalRef=useRef(null);
+  const popupDisplayRef=useRef(null);
+  const popupBoxRef=useRef(null);
+  const floatDisplayRef=useRef(null);
+  const floatBoxRef=useRef(null);
+  const pauseBtnPopupRef=useRef(null);
+  const pauseBtnFloatRef=useRef(null);
+
+  const fmtT=s=>s===null?"--:--":`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+  const applyWarning=(secs)=>{
+    const warn=secs!==null&&secs<=10&&secs>0&&timerRunningRef.current;
+    [popupDisplayRef,floatDisplayRef].forEach(r=>{if(r.current){r.current.style.color=warn?"#ff4444":"#00e5ff";r.current.style.animation=warn?"pulse 1s infinite":"none";}});
+    [popupBoxRef,floatBoxRef].forEach(r=>{if(r.current){r.current.style.borderColor=warn?"#ff4444":"#00e5ff";}});
+  };
+
+  const pushTick=()=>{
+    const s=timerSecsRef.current;
+    const txt=fmtT(s);
+    if(popupDisplayRef.current)popupDisplayRef.current.textContent=txt;
+    if(floatDisplayRef.current)floatDisplayRef.current.textContent=txt;
+    applyWarning(s);
+  };
+
+  const stopInterval=()=>{if(intervalRef.current){clearInterval(intervalRef.current);intervalRef.current=null;}};
+
+  const startT=s=>{
+    stopInterval();
+    timerSecsRef.current=s;
+    timerRunningRef.current=true;
+    setTimerVisible(true);
+    setTimerPopup(true);
+    pushTick();
+    intervalRef.current=setInterval(()=>{
+      if(!timerRunningRef.current)return;
+      timerSecsRef.current=Math.max(0,timerSecsRef.current-1);
+      pushTick();
+      if(timerSecsRef.current===0){
+        stopInterval();
+        timerRunningRef.current=false;
+        setTimeout(()=>{setTimerPopup(false);},1500);
+      }
+    },1000);
+  };
+
+  const pauseT=()=>{
+    timerRunningRef.current=false;
+    applyWarning(timerSecsRef.current);
+    if(pauseBtnPopupRef.current)pauseBtnPopupRef.current.textContent="▶ Resume";
+    if(pauseBtnFloatRef.current)pauseBtnFloatRef.current.textContent="▶";
+  };
+
+  const resumeT=()=>{
+    if(timerSecsRef.current===null||timerSecsRef.current===0)return;
+    timerRunningRef.current=true;
+    applyWarning(timerSecsRef.current);
+    if(pauseBtnPopupRef.current)pauseBtnPopupRef.current.textContent="⏸ Pause";
+    if(pauseBtnFloatRef.current)pauseBtnFloatRef.current.textContent="⏸";
+    stopInterval();
+    intervalRef.current=setInterval(()=>{
+      if(!timerRunningRef.current)return;
+      timerSecsRef.current=Math.max(0,timerSecsRef.current-1);
+      pushTick();
+      if(timerSecsRef.current===0){
+        stopInterval();
+        timerRunningRef.current=false;
+        setTimeout(()=>{setTimerPopup(false);},1500);
+      }
+    },1000);
+  };
+
+  const togglePause=()=>{timerRunningRef.current?pauseT():resumeT();};
+
+  const resetT=()=>{
+    stopInterval();
+    timerSecsRef.current=null;
+    timerRunningRef.current=false;
+    setTimerVisible(false);
+    setTimerPopup(false);
+  };
+
+  const updScore=(i,d)=>setScores(p=>{const n=[...p];n[i]=Math.max(0,n[i]+d);return n});
+  const setScoreDirect=(i,v)=>{const num=parseInt(v);if(!isNaN(num)&&num>=0)setScores(p=>{const n=[...p];n[i]=num;return n});setEditIdx(null)};
+
+  // Floating corner timer — rendered once, visibility toggled via timerVisible state
+  const FloatingTimer=()=>timerVisible?(
+    <div ref={floatBoxRef} className="float-timer normal">
+      <span ref={floatDisplayRef}>{fmtT(timerSecsRef.current)}</span>
+      <div className="float-timer-btns">
+        <button ref={pauseBtnFloatRef} onClick={togglePause}>⏸</button>
+        <button onClick={resetT}>⏹</button>
+        <button onClick={()=>setTimerPopup(true)}>⛶</button>
+      </div>
+    </div>
+  ):null;
+
+  // Popup timer — rendered once when open, never re-renders while counting
+  const TimerPopupModal=()=>timerPopup?(
+    <div className="modal-overlay" onClick={()=>setTimerPopup(false)} style={{background:"rgba(0,0,0,.88)"}}>
+      <div ref={popupBoxRef} onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #00e5ff",borderRadius:"24px",padding:"40px 60px",textAlign:"center",minWidth:"500px",boxShadow:"0 0 80px rgba(0,229,255,.2)"}}>
+        <div ref={popupDisplayRef} style={{fontSize:"clamp(80px,14vw,140px)",fontWeight:900,fontFamily:"'Courier New',monospace",color:"#00e5ff",textShadow:"0 0 60px currentColor",lineHeight:1}}>{fmtT(timerSecsRef.current)}</div>
+        <div style={{display:"flex",gap:"12px",justifyContent:"center",marginTop:"24px",flexWrap:"wrap"}}>
+          {[[15,"15s"],[30,"30s"],[60,"1m"],[90,"90s"],[120,"2m"],[180,"3m"],[300,"5m"],[600,"10m"]].map(([s,l])=>(<button key={s} className="timer-btn" style={{fontSize:"16px",padding:"10px 20px"}} onClick={()=>startT(s)}>{l}</button>))}
+        </div>
+        <div style={{display:"flex",gap:"12px",justifyContent:"center",marginTop:"12px"}}>
+          <button ref={pauseBtnPopupRef} className="timer-btn pause" style={{fontSize:"16px",padding:"10px 24px"}} onClick={togglePause}>⏸ Pause</button>
+          <button className="timer-btn stop" style={{fontSize:"16px",padding:"10px 24px"}} onClick={resetT}>⏹ Reset</button>
+          <button className="modal-close" style={{padding:"10px 24px",fontSize:"14px"}} onClick={()=>setTimerPopup(false)}>✕ Close</button>
+        </div>
+      </div>
+    </div>
+  ):null;
+
+  const R1ScorerModal=()=>{
+    if(!r1ScorerVis)return null;
+    return(
+      <div className="modal-overlay" style={{background:"rgba(0,0,0,.92)"}}>
+        <div onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #00bcd4",borderRadius:"24px",padding:"32px 44px",textAlign:"center",minWidth:"560px",maxWidth:"720px"}}>
+          <div style={{fontSize:"14px",color:"#5a8fa8",letterSpacing:"2px",marginBottom:"16px"}}>ROUND 1 SCORER</div>
+          <div style={{fontSize:"13px",color:"#a0c4d0",marginBottom:"20px"}}>Coaches award 5, 10, or 15 pts per team based on research plan strength.</div>
+          <div style={{display:"flex",flexDirection:"column",gap:"12px",marginBottom:"24px"}}>
+            {TEAMS.map((t,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"center",gap:"12px",background:"rgba(0,114,206,.08)",borderRadius:"12px",padding:"12px 16px"}}>
+                <div style={{flex:1,textAlign:"left",fontWeight:700,color:"#e0f4ff",fontSize:"15px"}}>{t}</div>
+                {[5,10,15].map(pts=>(
+                  <button key={pts} onClick={()=>{updScore(i,pts);setR1Scores(prev=>{const n=[...prev];n[i]=pts;return n});}} style={{padding:"8px 18px",borderRadius:"9px",border:`2px solid ${r1Scores[i]===pts?"#00e5ff":"rgba(0,188,212,.3)"}`,background:r1Scores[i]===pts?"rgba(0,229,255,.15)":"transparent",color:r1Scores[i]===pts?"#00e5ff":"#a0c4d0",fontWeight:700,fontSize:"15px"}}>{pts}</button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div style={{fontSize:"13px",color:"#5a8fa8",marginBottom:"16px"}}>5 = surface-level  |  10 = solid insight  |  15 = sharp & prospect-centered</div>
+          <div style={{borderTop:"1px solid rgba(0,188,212,.2)",paddingTop:"20px",marginTop:"4px"}}>
+            <div style={{fontSize:"14px",color:"#f59e0b",fontWeight:700,marginBottom:"12px"}}>NO DEAL OUTREACH HOOK (45 sec)</div>
+            <div style={{display:"flex",flexDirection:"column",gap:"10px",marginBottom:"16px"}}>
+              {TEAMS.map((t,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"center",gap:"10px",background:"rgba(0,114,206,.06)",borderRadius:"10px",padding:"10px 14px"}}>
+                  <div style={{flex:1,textAlign:"left",color:"#a0c4d0",fontSize:"14px"}}>{t}</div>
+                  <button onClick={()=>setScores(p=>{const n=[...p];n[i]=Math.round(n[i]*2);return n;})} style={{padding:"6px 14px",borderRadius:"8px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontWeight:700,fontSize:"13px"}}>✓ Won — Double</button>
+                  <button onClick={()=>setScores(p=>{const n=[...p];n[i]=Math.round(n[i]/2);return n;})} style={{padding:"6px 14px",borderRadius:"8px",border:"2px solid #dc2626",background:"rgba(220,38,38,.1)",color:"#f87171",fontWeight:700,fontSize:"13px"}}>✗ Lost — Halve</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <button onClick={()=>setR1ScorerVis(false)} style={{padding:"10px 32px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontSize:"13px"}}>Close</button>
+        </div>
+      </div>
+    );
+  };
+
+  const R2ScorerModal=()=>{
+    if(!r2ScorerVis)return null;
+    return(
+      <div className="modal-overlay" style={{background:"rgba(0,0,0,.92)"}}>
+        <div onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #0072ce",borderRadius:"24px",padding:"32px 44px",textAlign:"center",minWidth:"560px",maxWidth:"720px"}}>
+          <div style={{fontSize:"14px",color:"#5a8fa8",letterSpacing:"2px",marginBottom:"8px"}}>ROUND 2 SCORER</div>
+          <div style={{fontSize:"13px",color:"#a0c4d0",marginBottom:"20px"}}>Deal = 0 pts. No Deal top performer doubles their Round 1 score.</div>
+          <div style={{display:"flex",flexDirection:"column",gap:"10px",marginBottom:"20px"}}>
+            {TEAMS.map((t,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"center",gap:"10px",background:"rgba(0,114,206,.08)",borderRadius:"12px",padding:"12px 16px"}}>
+                <div style={{flex:1,textAlign:"left",fontWeight:700,color:"#e0f4ff",fontSize:"15px"}}>{t}<span style={{fontSize:"12px",color:"#5a8fa8",marginLeft:"8px"}}>{scores[i]} pts</span></div>
+                <button onClick={()=>setScores(p=>{const n=[...p];n[i]=Math.round(n[i]*2);return n;})} style={{padding:"7px 16px",borderRadius:"9px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.12)",color:"#fbbf24",fontWeight:700,fontSize:"13px"}}>🏆 Top — Double</button>
+                <button onClick={()=>{}} style={{padding:"7px 16px",borderRadius:"9px",border:"1px solid rgba(0,188,212,.2)",background:"transparent",color:"#5a8fa8",fontWeight:700,fontSize:"13px"}}>Kept Score</button>
+              </div>
+            ))}
+          </div>
+          <div style={{borderTop:"1px solid rgba(0,188,212,.2)",paddingTop:"20px"}}>
+            <div style={{fontSize:"14px",color:"#4dd9e8",fontWeight:700,marginBottom:"12px"}}>SPIN BONUS — +5 pts to winning team</div>
+            <div style={{display:"flex",gap:"10px",justifyContent:"center",marginBottom:"8px"}}>
+              {TEAMS.map((t,i)=>(
+                <button key={i} onClick={()=>{updScore(i,5);setSpinWinner(i);}} style={{padding:"8px 18px",borderRadius:"10px",border:`2px solid ${spinWinner===i?"#4dd9e8":"rgba(0,188,212,.25)"}`,background:spinWinner===i?"rgba(77,217,232,.15)":"transparent",color:spinWinner===i?"#4dd9e8":"#7ec8db",fontWeight:700,fontSize:"13px"}}>{t}</button>
+              ))}
+            </div>
+            <div style={{fontSize:"12px",color:"#5a8fa8"}}>One team wins the SPIN bonus. No partial credit.</div>
+          </div>
+          <button onClick={()=>{setR2ScorerVis(false);setSpinWinner(null);}} style={{marginTop:"20px",padding:"10px 32px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontSize:"13px"}}>Close</button>
+        </div>
+      </div>
+    );
+  };
+
+  const R3AScorerModal=()=>{
+    if(!r3AScorerVis)return null;
+    const team=TEAMS[r3ATeam];
+    const advanceTeam=()=>{setR3AScorerVis(false);setR3AStealOpen(false);resetT();setCurrentQ(null);};
+    return(
+      <div className="modal-overlay" style={{background:"rgba(0,0,0,.92)"}}>
+        <div onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #ef4444",borderRadius:"24px",padding:"32px 44px",textAlign:"center",minWidth:"520px",maxWidth:"680px"}}>
+          <div style={{fontSize:"14px",color:"#5a8fa8",letterSpacing:"2px",marginBottom:"8px"}}>ROUND 3A — PROSPECT CONCERNS</div>
+          {!r3AStealOpen?(
+            <>
+              <div style={{fontSize:"22px",fontWeight:800,color:"#e0f4ff",marginBottom:"20px"}}>{team}</div>
+              <div style={{fontSize:"13px",color:"#a0c4d0",marginBottom:"20px"}}>Did they Acknowledge, Handle with the right technique, and Check for acceptance?</div>
+              <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"16px"}}>
+                <button onClick={()=>{updScore(r3ATeam,5);advanceTeam();}} style={{padding:"14px 32px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"16px",fontWeight:700}}>✓ Successful — 5 pts</button>
+                <button onClick={()=>{setR3AFailedTeam(r3ATeam);setR3AStealOpen(true);}} style={{padding:"14px 32px",borderRadius:"12px",border:"2px solid #dc2626",background:"rgba(220,38,38,.1)",color:"#f87171",fontSize:"16px",fontWeight:700}}>✗ Failed — 0 pts</button>
+              </div>
+            </>
+          ):(
+            <>
+              <div style={{fontSize:"18px",fontWeight:700,color:"#f87171",marginBottom:"8px"}}>{TEAMS[r3AFailedTeam]} failed.</div>
+              <div style={{fontSize:"15px",color:"#f59e0b",fontWeight:700,marginBottom:"16px"}}>🔄 Steal window open — which team attempts?</div>
+              <div style={{display:"flex",gap:"10px",justifyContent:"center",marginBottom:"12px"}}>
+                {TEAMS.map((t,i)=>i!==r3AFailedTeam&&(
+                  <button key={i} onClick={()=>{updScore(i,3);advanceTeam();}} style={{padding:"10px 20px",borderRadius:"10px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.12)",color:"#fbbf24",fontWeight:700,fontSize:"14px"}}>{t.split(" ")[0]} +3</button>
+                ))}
+                <button onClick={advanceTeam} style={{padding:"10px 20px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontWeight:700,fontSize:"14px"}}>No Steal</button>
+              </div>
+              <div style={{fontSize:"12px",color:"#5a8fa8"}}>No penalty for a failed steal attempt.</div>
+            </>
+          )}
+          <button onClick={()=>{setR3AScorerVis(false);setR3ATeam(0);setR3AStealOpen(false);}} style={{marginTop:"16px",padding:"9px 28px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontSize:"13px"}}>Close</button>
+        </div>
+      </div>
+    );
+  };
+
+  const r5Refs=[useRef(null),useRef(null),useRef(null)];
+
+  const R5ScorerModal=()=>{
+    if(!r5ScorerVis)return null;
+    return(
+      <div className="modal-overlay" style={{background:"rgba(0,0,0,.92)"}}>
+        <div onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #16a34a",borderRadius:"24px",padding:"32px 44px",textAlign:"center",minWidth:"520px",maxWidth:"680px"}}>
+          <div style={{fontSize:"14px",color:"#5a8fa8",letterSpacing:"2px",marginBottom:"8px"}}>ROUND 5 — DEAL SHEET TOTALS</div>
+          <div style={{fontSize:"13px",color:"#a0c4d0",marginBottom:"20px"}}>Teams total their Deal Sheet scores and report to you. Enter each team\u2019s total below to add to their score.</div>
+          <div style={{display:"flex",flexDirection:"column",gap:"12px",marginBottom:"20px"}}>
+            {TEAMS.map((t,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"center",gap:"14px",background:"rgba(0,114,206,.08)",borderRadius:"12px",padding:"12px 16px"}}>
+                <div style={{flex:1,textAlign:"left",fontWeight:700,color:"#e0f4ff",fontSize:"15px"}}>{t}<span style={{fontSize:"12px",color:"#5a8fa8",marginLeft:"8px"}}>{scores[i]} pts</span></div>
+                <input ref={r5Refs[i]} defaultValue="" placeholder="pts" style={{width:"70px",fontSize:"20px",fontWeight:700,textAlign:"center",background:"rgba(0,114,206,.2)",border:"2px solid #00bcd4",borderRadius:"8px",color:"#fff",padding:"6px",outline:"none"}}/>
+              </div>
+            ))}
+          </div>
+          <button onClick={()=>{
+            r5Refs.forEach((ref,i)=>{const n=parseInt(ref.current?.value);if(!isNaN(n)&&n>0)updScore(i,n);ref.current.value="";});
+            setR5ScorerVis(false);
+          }} style={{padding:"12px 36px",borderRadius:"12px",border:"none",background:"linear-gradient(135deg,#16a34a,#22c55e)",color:"#fff",fontSize:"16px",fontWeight:700,marginBottom:"10px"}}>Add to Scoreboard</button>
+          <br/>
+          <button onClick={()=>setR5ScorerVis(false)} style={{padding:"9px 28px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontSize:"13px"}}>Cancel</button>
+        </div>
+      </div>
+    );
+  };
+  const calcDollars=(pts)=>Math.floor(pts/10)*20;
+  const maxScore=Math.max(...scores);
+  const DollarBoard=()=>(
+    <div style={{background:"rgba(0,114,206,.1)",border:"2px solid rgba(0,188,212,.3)",borderRadius:"16px",padding:"16px 20px",marginBottom:"20px",textAlign:"center"}}>
+      <div style={{fontSize:"13px",color:"#a0c4d0",fontWeight:700,letterSpacing:"2px",marginBottom:"12px"}}>💵 PRIZE CALCULATOR — $20 per 10 pts + $100 BONUS for winner</div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"12px"}}>
+        {TEAMS.map((t,i)=>{
+          const isWinner=scores[i]===maxScore&&maxScore>0;
+          const base=calcDollars(scores[i]);
+          const bonus=isWinner?100:0;
+          const total=base+bonus;
+          return(
+            <div key={i} style={{background:isWinner?"rgba(0,188,212,.18)":"rgba(0,114,206,.08)",border:isWinner?"2px solid #00e5ff":"1px solid rgba(0,188,212,.2)",borderRadius:"12px",padding:"12px 8px",transition:"all .3s"}}>
+              <div style={{fontSize:"13px",color:isWinner?"#00e5ff":"#a0c4d0",fontWeight:700,marginBottom:"4px",textTransform:"uppercase",letterSpacing:".5px"}}>{t}{isWinner?" 🏆":""}</div>
+              <div style={{fontSize:"30px",fontWeight:900,color:isWinner?"#00e5ff":"#4dd9e8",textShadow:isWinner?"0 0 20px rgba(0,229,255,.4)":"none"}}>${total}</div>
+              <div style={{fontSize:"11px",color:"#5a8fa8",marginTop:"4px"}}>${base} base{isWinner?<span style={{color:"#f59e0b"}}> + $100 bonus</span>:""}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  const BankerModal=()=>bankerVis?(
+    <div className="modal-overlay" onClick={()=>setBankerVis(false)}>
+      <div className="modal-box" onClick={e=>e.stopPropagation()}>
+        <div style={{fontSize:"56px",marginBottom:"8px"}}>🎩</div>
+        <div style={{fontSize:"22px",fontWeight:800,color:"#00bcd4",letterSpacing:"2px",marginBottom:"4px"}}>THE BANKER</div>
+        <div style={{fontSize:"12px",color:"#5a8fa8",marginBottom:"16px"}}>Round {activeRound}</div>
+        <div style={{fontSize:"17px",lineHeight:1.7,color:"#a0c4d0",whiteSpace:"pre-line",textAlign:"left"}}>{BANKER_LINES[activeRound]}</div>
+        <button className="modal-close" onClick={()=>setBankerVis(false)}>Close</button>
+      </div>
+    </div>
+  ):null;
+
+  const StealModal=()=>stealVis?(
+    <div className="modal-overlay" onClick={()=>setStealVis(false)}>
+      <div className="modal-box" style={{borderColor:"#f59e0b"}} onClick={e=>e.stopPropagation()}>
+        <div style={{fontSize:"56px",marginBottom:"8px"}}>🔄</div>
+        <div style={{fontSize:"22px",fontWeight:800,color:"#f59e0b",letterSpacing:"2px",marginBottom:"8px"}}>STEAL OPPORTUNITY</div>
+        <div style={{fontSize:"16px",lineHeight:1.7,color:"#a0c4d0",textAlign:"left"}}>
+          <p style={{marginBottom:"10px"}}>A team got 🔴 and coaches voted NO — the door is closed. Any other team can raise their hand and attempt to rescue the same scenario.</p>
+          <p style={{marginBottom:"8px"}}>• Stealing team has <strong style={{color:"#f59e0b"}}>60 seconds</strong></p>
+          <p style={{marginBottom:"8px"}}>• Coaches vote: would the prospect take their call in 6 months?</p>
+          <p>• If YES → <strong style={{color:"#f59e0b"}}>+5 bonus points</strong></p>
+        </div>
+        <button className="modal-close" style={{borderColor:"#f59e0b",color:"#f59e0b"}} onClick={()=>setStealVis(false)}>Close</button>
+      </div>
+    </div>
+  ):null;
+
+  const R4ScorerModal=()=>{
+    const addPts=(i,pts)=>updScore(i,pts);
+    if(!r4ScorerVis)return null;
+    const team=TEAMS[r4Team];
+    return(
+      <div className="modal-overlay" style={{background:"rgba(0,0,0,.92)"}}>
+        <div onClick={e=>e.stopPropagation()} style={{background:"#0d2040",border:"3px solid #4dd9e8",borderRadius:"24px",padding:"36px 48px",textAlign:"center",minWidth:"560px",maxWidth:"700px",boxShadow:"0 0 60px rgba(77,217,232,.15)"}}>
+          <div style={{fontSize:"14px",color:"#5a8fa8",letterSpacing:"2px",marginBottom:"8px"}}>ROUND 4 SCORER</div>
+          <div style={{fontSize:"26px",fontWeight:800,color:"#e0f4ff",marginBottom:"24px"}}>{team}</div>
+
+          {!r4Reaction&&(
+            <>
+              <div style={{fontSize:"15px",color:"#a0c4d0",marginBottom:"16px"}}>What did the coach say?</div>
+              <div style={{display:"flex",flexDirection:"column",gap:"12px",marginBottom:"24px"}}>
+                <button onClick={()=>setR4Reaction("🟢")} style={{padding:"14px 24px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"16px",fontWeight:700,cursor:"pointer",textAlign:"left"}}>
+                  ✅ "Let's get that on the calendar." — 20 pts
+                </button>
+                <button onClick={()=>setR4Reaction("🟡")} style={{padding:"14px 24px",borderRadius:"12px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.1)",color:"#fbbf24",fontSize:"16px",fontWeight:700,cursor:"pointer",textAlign:"left"}}>
+                  🟡 "Let me think about it." — 30 sec to convert
+                </button>
+                <button onClick={()=>setR4Reaction("🔴")} style={{padding:"14px 24px",borderRadius:"12px",border:"2px solid #dc2626",background:"rgba(220,38,38,.08)",color:"#f87171",fontSize:"16px",fontWeight:700,cursor:"pointer",textAlign:"left"}}>
+                  ❌ "We're going to pass." — 30 sec to leave door open
+                </button>
+              </div>
+            </>
+          )}
+
+          {r4Reaction==="🟢"&&(
+            <>
+              <div style={{fontSize:"20px",color:"#4ade80",fontWeight:700,marginBottom:"8px"}}>"Let's get that on the calendar."</div>
+              <div style={{fontSize:"36px",fontWeight:900,color:"#4dd9e8",marginBottom:"24px"}}>+20 points</div>
+              <button onClick={()=>{addPts(r4Team,20);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);}} style={{padding:"12px 36px",borderRadius:"12px",border:"none",background:"linear-gradient(135deg,#16a34a,#22c55e)",color:"#fff",fontSize:"16px",fontWeight:700,cursor:"pointer"}}>Award 20 pts → Next Team</button>
+            </>
+          )}
+
+          {r4Reaction==="🟡"&&!r4StealActive&&(
+            <>
+              <div style={{fontSize:"20px",color:"#fbbf24",fontWeight:700,marginBottom:"8px"}}>"Let me think about it."</div>
+              <div style={{fontSize:"14px",color:"#a0c4d0",marginBottom:"20px"}}>Team has 30 seconds to convert. Did coaches say yes?</div>
+              <div style={{display:"flex",gap:"16px",justifyContent:"center"}}>
+                <button onClick={()=>{addPts(r4Team,10);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.15)",color:"#4ade80",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✓ Yes — 10 pts</button>
+                <button onClick={()=>{addPts(r4Team,5);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #dc2626",background:"rgba(220,38,38,.12)",color:"#f87171",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✗ No — 5 pts</button>
+              </div>
+            </>
+          )}
+
+          {r4Reaction==="🔴"&&!r4StealActive&&(
+            <>
+              <div style={{fontSize:"20px",color:"#f87171",fontWeight:700,marginBottom:"8px"}}>"We're going to pass."</div>
+              <div style={{fontSize:"14px",color:"#a0c4d0",marginBottom:"20px"}}>Team has 30 seconds to leave the door open gracefully. Would the prospect take their call in 6 months?</div>
+              <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"12px"}}>
+                <button onClick={()=>{addPts(r4Team,5);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.15)",color:"#4ade80",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✓ Yes — 5 pts</button>
+                <button onClick={()=>{addPts(r4Team,2);setR4StealActive(true);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #dc2626",background:"rgba(220,38,38,.12)",color:"#f87171",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✗ No — 2 pts + Steal opens</button>
+              </div>
+            </>
+          )}
+
+          {r4StealActive&&(
+            <>
+              <div style={{fontSize:"20px",color:"#f59e0b",fontWeight:700,marginBottom:"8px"}}>🔄 STEAL OPPORTUNITY</div>
+              <div style={{fontSize:"14px",color:"#a0c4d0",marginBottom:"20px"}}>Another team attempts to rescue the scenario. 60 seconds. Did coaches say yes?</div>
+              <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"12px"}}>
+                <button onClick={()=>{
+                  const stealTeam=r4Team===0?1:0;
+                  addPts(stealTeam,5);
+                  setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);
+                }} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.15)",color:"#fbbf24",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✓ Steal Successful — +5 pts</button>
+                <button onClick={()=>{setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,2));if(r4Team===2)setR4ScorerVis(false);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid rgba(0,188,212,.3)",background:"transparent",color:"#7ec8db",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✗ No Steal — Move On</button>
+              </div>
+            </>
+          )}
+
+          <div style={{marginTop:"20px"}}>
+            <button onClick={()=>{setR4ScorerVis(false);setR4Reaction(null);setR4StealActive(false);}} style={{padding:"8px 24px",borderRadius:"10px",border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#5a8fa8",fontSize:"13px",cursor:"pointer"}}>Close Scorer</button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const ReactionModal=()=>revealReaction?(
+    <div className="modal-overlay" onClick={()=>setRevealReaction(null)}>
+      <div className="reaction-reveal">
+        <div className="reaction-emoji">{revealReaction}</div>
+        <div className="reaction-text">{REACTION_LABELS[revealReaction]}</div>
+        <div style={{fontSize:"15px",color:"#5a8fa8",marginTop:"10px"}}>{REACTION_POINTS[revealReaction]}</div>
+        {revealReaction==="🟡"&&<div className="reaction-hint" style={{color:"#00bcd4"}}>⏱ Team has 30 seconds to convert!</div>}
+        {revealReaction==="🔴"&&<div className="reaction-hint" style={{color:"#ef4444"}}>⏱ Team has 30 seconds to leave the door open!<br/>🔄 STEAL available if they fail!</div>}
+        <button className="modal-close" style={{borderColor:"rgba(0,188,212,.3)",color:"#7ec8db"}} onClick={()=>setRevealReaction(null)}>Close</button>
+      </div>
+    </div>
+  ):null;
+
+  // MAIN BOARD
+  if(view==="main"){
+    return(<div className="container">
+      <div className="header">
+        <div className="hub-logo"><div className="hub-logo-circle"><div className="hub-logo-inner"></div></div><div className="hub-logo-text">HUB</div></div>
+        <h1>Deal or No Deal</h1>
+        <div className="subtitle">CLOSE IT OR LOSE IT</div>
+        <div className="powered">SKILLS WEEK EDITION</div>
+      </div>
+      <div className="scoreboard">
+        {TEAMS.map((t,i)=>(
+          <div className="team-card" key={i}>
+            <div className="team-name">{t}</div>
+            {editIdx===i?(<input className="score-input" autoFocus value={scoreInput} onChange={e=>setScoreInput(e.target.value)} onBlur={()=>setScoreDirect(i,scoreInput)} onKeyDown={e=>e.key==="Enter"&&setScoreDirect(i,scoreInput)}/>):(<div className="team-score" onClick={()=>{setEditIdx(i);setScoreInput(String(scores[i]))}}>{scores[i]}</div>)}
+            <div className="score-btns">
+              <button className="score-btn minus" onClick={()=>updScore(i,-5)} style={{fontSize:"12px"}}>−5</button>
+              <button className="score-btn minus" onClick={()=>updScore(i,-1)}>−</button>
+              <button className="score-btn plus" onClick={()=>updScore(i,1)}>+</button>
+              <button className="score-btn plus5" onClick={()=>updScore(i,5)}>+5</button>
+              <button className="score-btn plus5" onClick={()=>updScore(i,10)} style={{background:"rgba(0,72,150,.3)",color:"#a0c4ff"}}>+10</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="timer-section">
+        <div className="timer-display idle" id="main-timer-display">--:--</div>
+        <div className="timer-presets">
+          {[[15,"15s"],[30,"30s"],[60,"1m"],[90,"90s"],[120,"2m"],[180,"3m"],[300,"5m"],[600,"10m"]].map(([s,l])=>(<button key={s} className="timer-btn" onClick={()=>startT(s)}>{l}</button>))}
+          <button className="timer-btn pause" onClick={togglePause}>⏸ Pause</button>
+          <button className="timer-btn stop" onClick={resetT}>⏹ Reset</button>
+          <button className="timer-popup-btn" onClick={()=>setTimerPopup(true)}>⛶ Pop Out</button>
+        </div>
+      </div>
+      <div className="rounds-grid">
+        {ROUNDS.map(r=>{
+          const scorerAction={
+            1:()=>{setR1Scores([null,null,null]);setR1ScorerVis(true);},
+            2:()=>{setSpinWinner(null);setR2ScorerVis(true);},
+            3:()=>{setView("lightning");setCurrentQ(null);setShowAns(false);setShowHidden(false);},
+            4:()=>{setR4Team(0);setR4Reaction(null);setR4StealActive(false);setR4ScorerVis(true);},
+            5:()=>setR5ScorerVis(true),
+          }[r.id];
+          return(
+            <div key={r.id} className="round-card"
+              style={{borderColor:activeRound===r.id?r.color:r.color+"33",background:activeRound===r.id?`linear-gradient(135deg,${r.color}30,${r.color}10)`:`linear-gradient(135deg,${r.color}08,${r.color}02)`,boxShadow:activeRound===r.id?`0 0 20px ${r.color}44`:"none",transform:activeRound===r.id?"translateY(-3px)":"none",cursor:"default"}}>
+              <div onClick={()=>setActiveRound(r.id)}>
+                <div className="round-icon">{r.icon}</div>
+                <div className="round-label" style={{color:activeRound===r.id?r.color:"#5a8fa8"}}>ROUND {r.id}</div>
+                <div className="round-name" style={{color:activeRound===r.id?"#ffffff":"#7a9ab8"}}>{r.name}</div>
+                <div className="round-sub" style={{color:activeRound===r.id?"#a0c4d0":"#3a5a6a"}}>{r.subtitle}</div>
+                {activeRound===r.id&&<div style={{marginTop:"6px",fontSize:"10px",fontWeight:700,color:r.color,letterSpacing:"1px"}}>● NOW PLAYING</div>}
+              </div>
+              <button onClick={e=>{e.stopPropagation();setActiveRound(r.id);scorerAction();}}
+                style={{marginTop:"8px",width:"100%",padding:"5px 0",borderRadius:"7px",border:`1px solid ${r.color}66`,background:`${r.color}18`,color:r.color,fontSize:"11px",fontWeight:700,letterSpacing:"1px"}}>
+                📋 SCORE
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      <DollarBoard/>
+      <div className="bottom-actions">
+        <button className="banker-btn" onClick={()=>setBankerVis(true)}>🎩 CALL THE BANKER</button>
+        <button className="steal-btn" onClick={()=>setStealVis(true)}>🔄 STEAL</button>
+        <button style={{padding:"11px 20px",borderRadius:"12px",border:"2px solid #ef4444",background:"rgba(239,68,68,.1)",color:"#ef4444",fontSize:"14px",fontWeight:700}} onClick={()=>{setView("lightning");setShowBriefcase(true);setShowHidden(false);setCurrentQ(null);}}>💼 HIDDEN BRIEFCASE</button>
+        <button style={{padding:"11px 20px",borderRadius:"12px",border:"2px solid #0072ce",background:"rgba(0,114,206,.1)",color:"#4dd9e8",fontSize:"14px",fontWeight:700}} onClick={()=>setView("finale")}>🏆 STANDINGS</button>
+      </div>
+      <BankerModal/><StealModal/><TimerPopupModal/><R4ScorerModal/><R1ScorerModal/><R2ScorerModal/><R3AScorerModal/><R5ScorerModal/>
+    </div>);
+  }
+
+  // LIGHTNING / CURVEBALL ROUND
+  if(view==="lightning"){
+    // Number picker — shown when no concern is selected
+    if(currentQ===null&&!showBriefcase){
+      return(<div className="lightning">
+        <div className="lq-header">
+          <button className="back-btn" onClick={()=>setView("main")}>← Back to Board</button>
+          <span style={{color:"#5a8fa8",fontSize:"13px"}}>⚡ ROUND 3 — THE CURVEBALL</span>
+          <div/>
+        </div>
+        <div style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
+          <div style={{fontSize:"16px",color:"#a0c4d0",marginBottom:"32px",letterSpacing:"1px"}}>WHICH NUMBER DID THE TEAM PICK?</div>
+          <div style={{display:"flex",gap:"20px",justifyContent:"center",flexWrap:"wrap",marginBottom:"40px"}}>
+            {R3_OBJECTIONS.map((o,i)=>(
+              <button key={i} onClick={()=>setCurrentQ(i)} style={{width:"90px",height:"90px",borderRadius:"16px",border:"2px solid rgba(0,188,212,.4)",background:"rgba(0,114,206,.1)",color:"#e0f4ff",fontSize:"42px",fontWeight:900}}>{i+1}</button>
+            ))}
+          </div>
+        </div>
+        <FloatingTimer/><TimerPopupModal/><R3AScorerModal/>
+      </div>);
+    }
+
+    // Concern display
+    if(currentQ!==null&&currentQ<R3_OBJECTIONS.length&&!showBriefcase){
+      const q=R3_OBJECTIONS[currentQ];
+      return(<div className="lightning">
+        <div className="lq-header">
+          <button className="back-btn" onClick={()=>setCurrentQ(null)}>← Pick Another</button>
+          <span style={{color:"#5a8fa8",fontSize:"13px"}}>⚡ ROUND 3 — THE CURVEBALL</span>
+          <span style={{color:"#00bcd4",fontWeight:700,fontSize:"13px"}}>#{currentQ+1}</span>
+        </div>
+        <div style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"850px",margin:"0 auto",width:"100%"}}>
+          <div className="lq-question">
+            <p style={{fontSize:"clamp(22px,3.5vw,32px)"}}>{q.line}</p>
+          </div>
+          <div style={{display:"flex",justifyContent:"center",gap:"10px",marginTop:"20px",flexWrap:"wrap"}}>
+            <button className="timer-btn" onClick={()=>startT(30)}>⏱ 30 sec</button>
+            <button className="timer-btn pause" onClick={togglePause}>⏸</button>
+            <button className="timer-btn stop" onClick={resetT}>⏹</button>
+            <button style={{padding:"9px 18px",borderRadius:"8px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"13px",fontWeight:700}} onClick={()=>{updScore(r3ATeam,5);resetT();setCurrentQ(null);}}>✓ 5 pts → Next</button>
+            <button style={{padding:"9px 18px",borderRadius:"8px",border:"2px solid #dc2626",background:"rgba(220,38,38,.1)",color:"#f87171",fontSize:"13px",fontWeight:700}} onClick={()=>{setR3AFailedTeam(r3ATeam);setR3AStealOpen(true);setR3AScorerVis(true);}}>✗ Failed → Steal?</button>
+            <button style={{padding:"9px 18px",borderRadius:"8px",border:"1px solid rgba(0,188,212,.25)",background:"transparent",color:"#7ec8db",fontSize:"13px",fontWeight:700}} onClick={()=>{resetT();setCurrentQ(null);}}>← Back</button>
+          </div>
+          <div style={{display:"flex",justifyContent:"center",gap:"10px",marginTop:"12px"}}>
+            <div style={{fontSize:"12px",color:"#5a8fa8"}}>Scoring as: </div>
+            {TEAMS.map((t,i)=>(
+              <button key={i} onClick={()=>setR3ATeam(i)} style={{padding:"4px 12px",borderRadius:"6px",border:`1px solid ${r3ATeam===i?"#00e5ff":"rgba(0,188,212,.2)"}`,background:r3ATeam===i?"rgba(0,229,255,.1)":"transparent",color:r3ATeam===i?"#00e5ff":"#5a8fa8",fontSize:"12px",fontWeight:700}}>{t.split(" ")[0]}</button>
+            ))}
+          </div>
+        </div>
+        <FloatingTimer/><TimerPopupModal/><R3AScorerModal/>
+      </div>);
+    }
+    return(<div className="lightning">
+      <div className="lq-header">
+        <button className="back-btn" onClick={()=>{setShowBriefcase(false);setShowHidden(false);setView("main");}}>← Back to Board</button>
+        <span style={{color:"#ef4444",fontSize:"13px",fontWeight:600}}>⚡ HIDDEN BRIEFCASE CHALLENGE</span>
+        <div/>
+      </div>
+      <div style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",maxWidth:"750px",margin:"0 auto",width:"100%",textAlign:"center"}}>
+        {!showHidden?(
+          <div>
+            <div style={{fontSize:"14px",color:"#5a8fa8",marginBottom:"16px",letterSpacing:"1px"}}>SELECT BRIEFCASE FOR THIS TEAM</div>
+            <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"24px"}}>
+              {R3_HIDDEN.map((h,i)=>(
+                <button key={i} onClick={()=>{setHiddenIdx(i);setShowHidden(true);}} style={{padding:"16px 20px",borderRadius:"14px",border:"2px solid rgba(239,68,68,.4)",background:"rgba(239,68,68,.08)",color:"#e8f4f8",fontSize:"13px",fontWeight:700,cursor:"pointer",maxWidth:"180px",lineHeight:1.4}}>
+                  <div style={{fontSize:"32px",marginBottom:"8px"}}>💼</div>
+                  {h.title}
+                </button>
+              ))}
+            </div>
+            <button className="rd-btn" style={{border:"1px solid #00bcd4",background:"rgba(0,188,212,.08)",color:"#00bcd4"}} onClick={()=>{setActiveRound(3);setBankerVis(true)}}>🎩 Banker's Offer First</button>
+          </div>
+        ):(
+          <div style={{animation:"scaleIn .4s ease-out"}}>
+            <div style={{fontSize:"48px",marginBottom:"12px"}}>💼⚡</div>
+            <div style={{fontSize:"14px",color:"#ef4444",fontWeight:600,letterSpacing:"1px",marginBottom:"4px"}}>HIDDEN BRIEFCASE</div>
+            <div style={{fontSize:"18px",fontWeight:700,color:"#fff",marginBottom:"16px"}}>{R3_HIDDEN[hiddenIdx].title}</div>
+            <div style={{background:"rgba(239,68,68,.08)",border:"2px solid rgba(239,68,68,.25)",borderRadius:"16px",padding:"24px",marginBottom:"20px"}}>
+              <div style={{fontSize:"18px",lineHeight:1.7,color:"#e8f4f8",fontStyle:"italic"}}>{R3_HIDDEN[hiddenIdx].line}</div>
+            </div>
+            <div style={{fontSize:"14px",color:"#5a8fa8",marginBottom:"16px"}}>Team responds LIVE — 60 seconds. Coaches: would you move forward? Yes = 20 pts.</div>
+            <div style={{display:"flex",justifyContent:"center",gap:"8px",flexWrap:"wrap"}}>
+              <button className="rd-btn" style={{border:"1px solid #ef4444",background:"rgba(239,68,68,.1)",color:"#ef4444"}} onClick={()=>startT(60)}>⏱ 60 seconds</button>
+              <button className="rd-btn" style={{border:"1px solid #f59e0b",background:"rgba(245,158,11,.08)",color:"#f59e0b"}} onClick={()=>setTimerPopup(true)}>⛶ Pop Out Timer</button>
+              <button className="rd-btn" style={{border:"1px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80"}} onClick={()=>updScore(TEAMS.indexOf(TEAMS[0]),20)}>✓ Move Forward +20</button>
+              <button className="rd-btn" style={{border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#7ec8db"}} onClick={()=>{setShowHidden(false);}}>← Try Another</button>
+              <button className="rd-btn" style={{border:"1px solid #00bcd4",background:"rgba(0,188,212,.08)",color:"#00bcd4"}} onClick={()=>setView("main")}>✅ Back to Board</button>
+            </div>
+          </div>
+        )}
+      </div>
+      <FloatingTimer/><TimerPopupModal/>
+    </div>);
+  }
+
+  // FINALE
+  if(view==="finale"){
+    const sorted=scores.map((s,i)=>({team:TEAMS[i],score:s})).sort((a,b)=>b.score-a.score);
+    return(<div className="finale">
+      <button className="back-btn" style={{position:"absolute",top:20,left:20}} onClick={()=>setView("main")}>← Back</button>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",marginBottom:"6px"}}>
+        <div className="hub-logo-circle" style={{width:36,height:36}}><div className="hub-logo-inner" style={{width:14,height:14}}></div></div>
+        <div style={{fontSize:"28px",fontWeight:900,color:"#e8f4f8",letterSpacing:"3px"}}>HUB</div>
+      </div>
+      <div className="finale-icon">🏆</div>
+      <h1>Final Standings</h1>
+      <div className="sub">MAKE THE CALL. CLOSE THE DEAL.</div>
+      <div className="standings">
+        {sorted.map((t,i)=>{
+          const base=Math.floor(t.score/10)*20;
+          const bonus=i===0&&t.score>0?100:0;
+          const total=base+bonus;
+          return(
+            <div key={i} className={`standing-row ${i===0?"first":"other"}`} style={{animationDelay:`${i*.1}s`}}>
+              <div className="standing-left">
+                <div className="standing-rank" style={{color:i===0?"#00bcd4":i===1?"#5a8fa8":i===2?"#0072ce":"#3a5a6a"}}>{i===0?"🥇":i===1?"🥈":i===2?"🥉":`#${i+1}`}</div>
+                <div>
+                  <div className="standing-name">{t.team}</div>
+                  <div style={{fontSize:"13px",color:i===0?"#f59e0b":"#5a8fa8",fontWeight:600}}>${total}{i===0&&t.score>0?" (incl. $100 bonus)":""}</div>
+                </div>
+              </div>
+              <div className="standing-score" style={{color:i===0?"#00bcd4":"#5a8fa8"}}>{t.score} pts</div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="banker-final">
+        <div className="label">THE BANKER'S FINAL WORDS</div>
+        <div className="quote">"I'll be in your office Monday. I'll be there when the phone feels heavy. I'll be there when you draft the email and delete it twice. You'll hear me. You just don't have to listen."</div>
+        <div className="tagline">MAKE THE CALL. CLOSE THE DEAL.</div>
+      </div>
+      <BankerModal/>
+    </div>);
+  }
+  return null;
+}
+
+ReactDOM.render(React.createElement(App),document.getElementById("app"));
+</script>
+</body>
+</html>

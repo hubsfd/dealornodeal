@@ -6,32 +6,32 @@
 <title>Deal or No Deal: Close It or Lose It | HUB International</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#1a3260 0%,#223d6e 50%,#1a3260 100%);color:#fff;min-height:100vh;overflow-x:hidden}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135deg,#0d2040 0%,#142d52 50%,#0d2040 100%);color:#fff;min-height:100vh;overflow-x:hidden}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes scaleIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 @keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,188,212,.2)}50%{box-shadow:0 0 40px rgba(0,188,212,.4)}}
 @keyframes shimmer{to{background-position:200% center}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.container{max-width:100%;margin:0;padding:12px 16px}
+.container{max-width:1100px;margin:0 auto;padding:20px}
 button{cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
 button:hover{transform:scale(1.03)}
 button:active{transform:scale(.98)}
 
-.header{text-align:center;margin-bottom:10px;animation:slideUp .6s ease-out}
+.header{text-align:center;margin-bottom:18px;animation:slideUp .6s ease-out}
 .hub-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
 .hub-logo-circle{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#0072ce 0%,#00bcd4 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0,188,212,.3)}
 .hub-logo-inner{width:20px;height:20px;border-radius:50%;background:#0a1628}
-.hub-logo-text{font-size:48px;font-weight:900;color:#ffffff;letter-spacing:4px}
-.header h1{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#00bcd4,#4dd9e8,#0072ce,#00bcd4);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
-.header .subtitle{font-size:16px;color:#a0c4d0;letter-spacing:2px;margin-top:4px}
+.hub-logo-text{font-size:42px;font-weight:900;color:#e8f4f8;letter-spacing:4px}
+.header h1{font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(90deg,#00bcd4,#4dd9e8,#0072ce,#00bcd4);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+.header .subtitle{font-size:14px;color:#5a8fa8;letter-spacing:2px;margin-top:2px}
 .header .powered{font-size:11px;color:#3a6a82;margin-top:4px;letter-spacing:1px}
 
-.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.team-card{background:rgba(0,114,206,.2);border:3px solid rgba(0,188,212,.5);border-radius:16px;padding:14px 8px;text-align:center;transition:border-color .3s,background .3s}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.team-card{background:rgba(0,114,206,.15);border:2px solid rgba(0,188,212,.35);border-radius:16px;padding:20px 10px;text-align:center;transition:border-color .3s,background .3s}
 .team-card:hover{border-color:rgba(0,188,212,.7);background:rgba(0,114,206,.22)}
-.team-name{font-size:18px;color:#ffffff;font-weight:900;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase;text-shadow:0 0 16px rgba(0,188,212,.6)}
-.team-score{font-size:96px;font-weight:900;color:#ffffff;cursor:pointer;transition:color .2s;line-height:1;text-shadow:0 0 50px rgba(0,188,212,.7)}
+.team-name{font-size:17px;color:#e0f4ff;font-weight:800;margin-bottom:8px;letter-spacing:.5px;text-transform:uppercase}
+.team-score{font-size:72px;font-weight:900;color:#ffffff;cursor:pointer;transition:color .2s;line-height:1.1;text-shadow:0 0 30px rgba(0,188,212,.5)}
 .team-score:hover{color:#4dd9e8}
 .score-input{width:110px;font-size:60px;font-weight:800;text-align:center;background:rgba(0,114,206,.2);border:3px solid #00bcd4;border-radius:10px;color:#fff;outline:none;font-family:inherit}
 .score-btns{display:flex;justify-content:center;gap:6px;margin-top:10px}
@@ -40,7 +40,7 @@ button:active{transform:scale(.98)}
 .score-btn.plus{background:rgba(0,188,212,.25);color:#00e5ff}
 .score-btn.plus5{background:rgba(0,114,206,.3);color:#4dd9e8;font-size:14px}
 
-.timer-section{text-align:center;margin-bottom:10px}
+.timer-section{text-align:center;margin-bottom:20px}
 .timer-display{font-size:clamp(64px,8vw,90px);font-weight:900;font-family:'Courier New',monospace;transition:color .3s;line-height:1.1;text-shadow:0 0 40px currentColor}
 .timer-display.warning{color:#ff4444;animation:pulse 1s infinite}
 .timer-display.normal{color:#00e5ff}
@@ -52,16 +52,16 @@ button:active{transform:scale(.98)}
 .timer-btn.stop{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12);color:#ff6b6b}
 .timer-popup-btn{padding:10px 22px;border-radius:10px;border:2px solid #f59e0b;background:rgba(245,158,11,.12);color:#f59e0b;font-size:14px;font-weight:700;margin-left:4px}
 
-.rounds-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
-.round-card{border:2px solid transparent;border-radius:14px;padding:10px 6px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .3s;cursor:default}
-.round-icon{font-size:36px;margin-bottom:4px}
-.round-label{font-size:13px;color:#a0d8ef;font-weight:700;letter-spacing:1px}
-.round-name{font-size:15px;font-weight:800;color:#ffffff;line-height:1.3;margin-top:2px}
-.round-sub{font-size:12px;color:#a0d8ef;margin-top:2px}
+.rounds-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.round-card{border:2px solid transparent;border-radius:14px;padding:14px 8px;text-align:center;transition:transform .2s,box-shadow .2s,border-color .3s;cursor:default}
+.round-icon{font-size:28px;margin-bottom:4px}
+.round-label{font-size:10px;color:#5a8fa8;font-weight:600;letter-spacing:1px}
+.round-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3;margin-top:2px}
+.round-sub{font-size:10px;color:#5a8fa8;margin-top:2px}
 
 .bottom-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.banker-btn{padding:12px 26px;border-radius:12px;border:2px solid #00bcd4;background:linear-gradient(135deg,rgba(0,188,212,.18),rgba(0,114,206,.1));color:#00e5ff;font-size:16px;font-weight:700;letter-spacing:1px;animation:glow 3s infinite}
-.steal-btn{padding:12px 26px;border-radius:12px;border:2px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(245,158,11,.08));color:#fbbf24;font-size:16px;font-weight:700;letter-spacing:1px}
+.banker-btn{padding:11px 24px;border-radius:12px;border:2px solid #00bcd4;background:linear-gradient(135deg,rgba(0,188,212,.12),rgba(0,114,206,.06));color:#00bcd4;font-size:15px;font-weight:700;letter-spacing:1px;animation:glow 3s infinite}
+.steal-btn{padding:11px 24px;border-radius:12px;border:2px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));color:#f59e0b;font-size:15px;font-weight:700;letter-spacing:1px}
 .reaction-btn{padding:11px 18px;border-radius:12px;border:1px solid rgba(0,188,212,.15);background:rgba(0,114,206,.06);font-size:20px}
 .reaction-btn:hover{background:rgba(0,114,206,.12);border-color:rgba(0,188,212,.3)}
 
@@ -145,7 +145,7 @@ button:active{transform:scale(.98)}
 .scenario-card .sc-line{color:#a0c4d0;font-style:italic}
 
 @media(max-width:768px){
-  .scoreboard{grid-template-columns:repeat(3,1fr)}
+  .scoreboard{grid-template-columns:repeat(2,1fr)}
   .rounds-grid{grid-template-columns:repeat(3,1fr)}
   .awards-grid{grid-template-columns:repeat(2,1fr)}
   .scenario-grid{grid-template-columns:1fr 1fr}
@@ -161,7 +161,8 @@ button:active{transform:scale(.98)}
 <script type="text/babel">
 const {useState,useEffect,useRef}=React;
 
-const TEAMS=["HUB Hybrid Hustlers","Premium Team","Can't Stop","Middle Market Monsters"];
+const TEAMS=["NKOTB","Saints","The A's","Max Rev"];
+const STARTING_SCORES=[38,35,26,36]; // this week's production converted to starting points ($100 earned = 1 pt): NKOTB $3820, Saints $3510, The A's $2580, Max Rev $3560
 
 const ROUNDS=[
   {id:1,name:"Do Your Homework",subtitle:"Pre-Meeting Research",icon:"📚",color:"#0072ce"},
@@ -184,25 +185,30 @@ const R3_HIDDEN=[
   {title:"The Claim Gone Wrong",line:"You're in a first meeting with the owner of a construction company. He suddenly gets heated: \"You want to know why I'm taking this meeting? Last year we had a $300K claim and our broker disappeared. Took three weeks to get a callback. Three weeks! So don't sit here and tell me about relationships and service — I've heard it all before. What are you actually going to DO differently?\""},
   {title:"The Board Mandate",line:"You're in a great meeting with the CEO of a 200-person company. Things are going well until he says: \"I should tell you — our board just mandated that we cut benefits costs by 15% this year. So if you can't show me how to do that without my employees revolting, I'm not sure what we're talking about.\""},
   {title:"The Lowball Competitor",line:"The prospect slides a piece of paper across the table and says: \"I got this quote from another broker yesterday. It's 30% less than what we're paying now. Can you beat it?\""},
+  {title:"The Competing Priorities",line:"You're mid-pitch with the VP of HR at a 150-person logistics company. She sets down her coffee and says: \"I like what I'm hearing, but I'm also evaluating a new HR platform this quarter, and my budget for anything else is already stretched. Convince me benefits should come first.\""},
+  {title:"The Near Miss",line:"You're meeting with the plant manager at a mid-size manufacturer. He slides his phone across the table showing a photo from two weeks ago: \"Nobody got hurt, but it easily could have. My current broker hasn't called since the policy renewed. So tell me — why would you actually pay attention when something like this happens?\""},
 ];
 
+// Position-matched to TEAMS[0..3]. Placeholder assignment — swap team order below if your
+// physical Round 4 briefcase draw puts a different team on a different prospect.
 const R4_STALLS=[
-  {team:"HUB Hybrid Hustlers",line:"\"We've been burned before. I need someone who's actually going to show up.\""},
-  {team:"Premium Team",line:"\"Send me more information. It's not the right time to move forward.\""},
-  {team:"Can't Stop",line:"\"We are considering other brokers.\""},
-  {team:"Middle Market Monsters",line:"\"I need to loop in my partner before we can commit to anything.\""},
+  {team:"NKOTB",prospect:"The Growing Nonprofit",line:"\"I need someone who's actually going to show up.\""},
+  {team:"Saints",prospect:"The Private Equity Squeeze",line:"\"Is it worth me going to bat for you internally?\""},
+  {team:"The A's",prospect:"The Family Manufacturer",line:"\"What am I really going to get that's different enough to justify the headache?\""},
+  {team:"Max Rev",prospect:"The Expanding Contractor",line:"\"Can you actually do that at your size?\""},
 ];
 
+// Matches the Judges Guide's Stall Swap Reference table (by briefcase number) for briefcases 1-4.
 const R4_SWAP_STALLS=[
-  {team:"HUB Hybrid Hustlers",line:"\"We are considering other brokers.\""},
-  {team:"Premium Team",line:"\"We've been burned before. I need someone who's actually going to show up.\""},
-  {team:"Can't Stop",line:"\"I need to loop in my partner before we can commit to anything.\""},
-  {team:"Middle Market Monsters",line:"\"Send me more information. It's not the right time to move forward.\""},
+  {team:"NKOTB",line:"\"We are considering other brokers.\""},
+  {team:"Saints",line:"\"Send me more information. It's not the right time to move forward.\""},
+  {team:"The A's",line:"\"I need someone who's actually going to show up.\""},
+  {team:"Max Rev",line:"\"We are considering other brokers.\""},
 ];
 
 const BANKER_LINES={
   1:"Nice work. I'll give you your current points and you can move on comfortably. Take the deal.\n\nBut if you say NO DEAL, you have to deliver your outreach hook — the voicemail or email that earns the meeting. 60 seconds. Coaches vote.\n\n• Win the vote → double your points\n• Lose the vote → lose half\n\nThe lesson: Most producers do their homework and then send a generic email. The ones who say 'No Deal' put in the extra work to craft a message that actually earns the meeting.",
-  2:"Your written plan is probably solid. I'll lock those points in for you right now. Take the deal.\n\nBut if you say NO DEAL, one person has to stand up and deliver that opening LIVE — 60 seconds, in character, to the whole room. Coaches pick the top performer.\n\n• Top performer → triples their points\n• Everyone else who risked it → keeps current points\n\nThe lesson: Anyone can write a plan. If you want to win, you get on your feet and practice out loud. That's the difference.",
+  2:"Your written plan is probably solid. I'll lock those points in for you right now. Take the deal.\n\nBut if you say NO DEAL, one person has to stand up and deliver that opening LIVE — 60 seconds, in character, to the whole room. Coaches pick the top performer.\n\n• Top performer → doubles their points\n• Everyone else who risked it → keeps current points\n\nThe lesson: Anyone can write a plan. If you want to win, you get on your feet and practice out loud. That's the difference.",
   3:"I see it's been a tough morning so far for some of you. I'll give the team in last place 10 points right now to catch up — all you have to do is take the deal and sit the next part out.\n\nBut if you say NO DEAL, you open the hidden briefcase. The toughest objection of the morning. Live. No prep. Worth 20 points if the coaches say they'd move forward.\n\nThe lesson: The Banker offered you a shortcut — a free pass to avoid the hardest conversation. Sound familiar? That's what we do when we avoid the tough prospects or give up after the first brush-off.",
   4:"Alright, I've been watching. With your current scenario, you know exactly what stall is coming because it's on your card. But in the real world, you don't get to see the objection before it hits you.\n\nHere's my offer — swap your closing stalls. You planned for one thing. You're getting something different. Say yes and you get 10 bonus points just for taking the risk.\n\nIn the real world, the meeting never ends the way you planned. The producers who win are the ones who can adapt in the last 2 minutes, not just the first 2.",
   5:"All day I've been offering you the easy way out — skip the prep, wing the opener, avoid the hard objection, end with a soft follow-up.\n\nSo here's my final offer: go back to your office and do what you've always done. Take the deal.\n\nOR... say 'No Deal' and fill out this sheet. Write down real names. Real dates. Real commitments. And say No Deal to every excuse that shows up between now and when you pick up that phone.\n\nI've been offering you the easy way out all day. This is the last time I ask.\n\nDeal... or No Deal?"
@@ -226,14 +232,14 @@ const ROUND_STEPS={
     "⏱ 5 MINUTES — Teams script their first 3 minutes",
     "🎩 BANKER CALLS before teams can present — offers 5 pts to lock in",
     "NO DEAL — one person delivers the opener LIVE (60 sec)",
-    "Coaches pick top performer — winner triples their points",
+    "Coaches pick top performer — winner doubles their points",
     "Everyone else who risked it keeps current points (no penalty)",
     "Points awarded — Banker delivers lesson"
   ],
   3:[
-    "Host rapid-fires 6 objections — 30 sec each",
-    "Teams write responses on whiteboards and hold up",
-    "Steal window after each: +2 if successful / -2 if wrong",
+    "Each team picks a number 1–6 — coach delivers that concern live, in character",
+    "Team responds: Acknowledge, Handle with the right technique, Check for acceptance",
+    "Successful = 10 pts. Failed = 0 pts, steal window opens (any other team, +3 pts, no penalty if wrong)",
     "🎩 BANKER CALLS — offers last place team 10 pts to sit out",
     "NO DEAL — team opens a HIDDEN BRIEFCASE (worth 20 pts)",
     "Team responds live — 60 seconds, no prep",
@@ -262,7 +268,7 @@ const ROUND_STEPS={
 
 function App(){
   const[view,setView]=useState("main");
-  const[scores,setScores]=useState([0,0,0,0]);
+  const[scores,setScores]=useState([...STARTING_SCORES]);
   const[activeRound,setActiveRound]=useState(1);
   const[timerVisible,setTimerVisible]=useState(false);
   const[timerPopup,setTimerPopup]=useState(false);
@@ -486,7 +492,7 @@ function App(){
               <div style={{fontSize:"22px",fontWeight:800,color:"#e0f4ff",marginBottom:"20px"}}>{team}</div>
               <div style={{fontSize:"13px",color:"#a0c4d0",marginBottom:"20px"}}>Did they Acknowledge, Handle with the right technique, and Check for acceptance?</div>
               <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"16px"}}>
-                <button onClick={()=>{updScore(r3ATeam,5);advanceTeam();}} style={{padding:"14px 32px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"16px",fontWeight:700}}>✓ Successful — 5 pts</button>
+                <button onClick={()=>{updScore(r3ATeam,10);advanceTeam();}} style={{padding:"14px 32px",borderRadius:"12px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"16px",fontWeight:700}}>✓ Successful — 10 pts</button>
                 <button onClick={()=>{setR3AFailedTeam(r3ATeam);setR3AStealOpen(true);}} style={{padding:"14px 32px",borderRadius:"12px",border:"2px solid #dc2626",background:"rgba(220,38,38,.1)",color:"#f87171",fontSize:"16px",fontWeight:700}}>✗ Failed — 0 pts</button>
               </div>
             </>
@@ -536,29 +542,6 @@ function App(){
       </div>
     );
   };
-  const calcDollars=(pts)=>Math.floor(pts/10)*20;
-  const maxScore=Math.max(...scores);
-  const DollarBoard=()=>(
-    <div style={{background:"rgba(0,114,206,.1)",border:"2px solid rgba(0,188,212,.3)",borderRadius:"16px",padding:"16px 20px",marginBottom:"20px",textAlign:"center"}}>
-      <div style={{fontSize:"13px",color:"#a0c4d0",fontWeight:700,letterSpacing:"2px",marginBottom:"12px"}}>💵 PRIZE CALCULATOR — $20 per 10 pts + $100 BONUS for winner</div>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"12px"}}>
-        {TEAMS.map((t,i)=>{
-          const isWinner=scores[i]===maxScore&&maxScore>0;
-          const base=calcDollars(scores[i]);
-          const bonus=isWinner?100:0;
-          const total=base+bonus;
-          return(
-            <div key={i} style={{background:isWinner?"rgba(0,188,212,.18)":"rgba(0,114,206,.08)",border:isWinner?"2px solid #00e5ff":"1px solid rgba(0,188,212,.2)",borderRadius:"12px",padding:"12px 8px",transition:"all .3s"}}>
-              <div style={{fontSize:"13px",color:isWinner?"#00e5ff":"#a0c4d0",fontWeight:700,marginBottom:"4px",textTransform:"uppercase",letterSpacing:".5px"}}>{t}{isWinner?" 🏆":""}</div>
-              <div style={{fontSize:"30px",fontWeight:900,color:isWinner?"#00e5ff":"#4dd9e8",textShadow:isWinner?"0 0 20px rgba(0,229,255,.4)":"none"}}>${total}</div>
-              <div style={{fontSize:"11px",color:"#5a8fa8",marginTop:"4px"}}>${base} base{isWinner?<span style={{color:"#f59e0b"}}> + $100 bonus</span>:""}</div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-
   const BankerModal=()=>bankerVis?(
     <div className="modal-overlay" onClick={()=>setBankerVis(false)}>
       <div className="modal-box" onClick={e=>e.stopPropagation()}>
@@ -647,15 +630,17 @@ function App(){
           {r4StealActive&&(
             <>
               <div style={{fontSize:"20px",color:"#f59e0b",fontWeight:700,marginBottom:"8px"}}>🔄 STEAL OPPORTUNITY</div>
-              <div style={{fontSize:"14px",color:"#a0c4d0",marginBottom:"20px"}}>Another team attempts to rescue the scenario. 60 seconds. Did coaches say yes?</div>
-              <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"12px"}}>
-                <button onClick={()=>{
-                  const stealTeam=r4Team===0?1:0;
-                  addPts(stealTeam,5);
-                  setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,TEAMS.length-1));if(r4Team===TEAMS.length-1)setR4ScorerVis(false);
-                }} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.15)",color:"#fbbf24",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✓ Steal Successful — +5 pts</button>
-                <button onClick={()=>{setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,TEAMS.length-1));if(r4Team===TEAMS.length-1)setR4ScorerVis(false);}} style={{padding:"12px 28px",borderRadius:"12px",border:"2px solid rgba(0,188,212,.3)",background:"transparent",color:"#7ec8db",fontSize:"15px",fontWeight:700,cursor:"pointer"}}>✗ No Steal — Move On</button>
+              <div style={{fontSize:"14px",color:"#a0c4d0",marginBottom:"20px"}}>Any other team may attempt to rescue the scenario. 60 seconds. Which team is stealing, and did coaches say yes?</div>
+              <div style={{display:"flex",gap:"10px",justifyContent:"center",marginBottom:"12px",flexWrap:"wrap"}}>
+                {TEAMS.map((t,i)=>i!==r4Team&&(
+                  <button key={i} onClick={()=>{
+                    addPts(i,5);
+                    setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,TEAMS.length-1));if(r4Team===TEAMS.length-1)setR4ScorerVis(false);
+                  }} style={{padding:"10px 18px",borderRadius:"10px",border:"2px solid #f59e0b",background:"rgba(245,158,11,.15)",color:"#fbbf24",fontSize:"14px",fontWeight:700,cursor:"pointer"}}>{t} +5</button>
+                ))}
+                <button onClick={()=>{setR4StealActive(false);setR4Reaction(null);setR4Team(t=>Math.min(t+1,TEAMS.length-1));if(r4Team===TEAMS.length-1)setR4ScorerVis(false);}} style={{padding:"10px 18px",borderRadius:"10px",border:"2px solid rgba(0,188,212,.3)",background:"transparent",color:"#7ec8db",fontSize:"14px",fontWeight:700,cursor:"pointer"}}>No Steal — Move On</button>
               </div>
+              <div style={{fontSize:"12px",color:"#5a8fa8"}}>No penalty for an unsuccessful attempt.</div>
             </>
           )}
 
@@ -740,7 +725,6 @@ function App(){
           );
         })}
       </div>
-      <DollarBoard/>
       <div className="bottom-actions">
         <button className="banker-btn" onClick={()=>setBankerVis(true)}>🎩 CALL THE BANKER</button>
         <button className="steal-btn" onClick={()=>setStealVis(true)}>🔄 STEAL</button>
@@ -790,7 +774,7 @@ function App(){
             <button className="timer-btn" onClick={()=>startT(30)}>⏱ 30 sec</button>
             <button className="timer-btn pause" onClick={togglePause}>⏸</button>
             <button className="timer-btn stop" onClick={resetT}>⏹</button>
-            <button style={{padding:"9px 18px",borderRadius:"8px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"13px",fontWeight:700}} onClick={()=>{updScore(r3ATeam,5);resetT();setCurrentQ(null);}}>✓ 5 pts → Next</button>
+            <button style={{padding:"9px 18px",borderRadius:"8px",border:"2px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80",fontSize:"13px",fontWeight:700}} onClick={()=>{updScore(r3ATeam,10);resetT();setCurrentQ(null);}}>✓ 10 pts → Next</button>
             <button style={{padding:"9px 18px",borderRadius:"8px",border:"2px solid #dc2626",background:"rgba(220,38,38,.1)",color:"#f87171",fontSize:"13px",fontWeight:700}} onClick={()=>{setR3AFailedTeam(r3ATeam);setR3AStealOpen(true);setR3AScorerVis(true);}}>✗ Failed → Steal?</button>
             <button style={{padding:"9px 18px",borderRadius:"8px",border:"1px solid rgba(0,188,212,.25)",background:"transparent",color:"#7ec8db",fontSize:"13px",fontWeight:700}} onClick={()=>{resetT();setCurrentQ(null);}}>← Back</button>
           </div>
@@ -814,7 +798,7 @@ function App(){
         {!showHidden?(
           <div>
             <div style={{fontSize:"14px",color:"#5a8fa8",marginBottom:"16px",letterSpacing:"1px"}}>SELECT BRIEFCASE FOR THIS TEAM</div>
-            <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"24px"}}>
+            <div style={{display:"flex",gap:"16px",justifyContent:"center",marginBottom:"24px",flexWrap:"wrap"}}>
               {R3_HIDDEN.map((h,i)=>(
                 <button key={i} onClick={()=>{setHiddenIdx(i);setShowHidden(true);}} style={{padding:"16px 20px",borderRadius:"14px",border:"2px solid rgba(239,68,68,.4)",background:"rgba(239,68,68,.08)",color:"#e8f4f8",fontSize:"13px",fontWeight:700,cursor:"pointer",maxWidth:"180px",lineHeight:1.4}}>
                   <div style={{fontSize:"32px",marginBottom:"8px"}}>💼</div>
@@ -836,7 +820,7 @@ function App(){
             <div style={{display:"flex",justifyContent:"center",gap:"8px",flexWrap:"wrap"}}>
               <button className="rd-btn" style={{border:"1px solid #ef4444",background:"rgba(239,68,68,.1)",color:"#ef4444"}} onClick={()=>startT(60)}>⏱ 60 seconds</button>
               <button className="rd-btn" style={{border:"1px solid #f59e0b",background:"rgba(245,158,11,.08)",color:"#f59e0b"}} onClick={()=>setTimerPopup(true)}>⛶ Pop Out Timer</button>
-              <button className="rd-btn" style={{border:"1px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80"}} onClick={()=>updScore(TEAMS.indexOf(TEAMS[0]),20)}>✓ Move Forward +20</button>
+              <button className="rd-btn" style={{border:"1px solid #16a34a",background:"rgba(22,163,74,.1)",color:"#4ade80"}} onClick={()=>updScore(r3ATeam,20)}>✓ Move Forward +20</button>
               <button className="rd-btn" style={{border:"1px solid rgba(0,188,212,.3)",background:"transparent",color:"#7ec8db"}} onClick={()=>{setShowHidden(false);}}>← Try Another</button>
               <button className="rd-btn" style={{border:"1px solid #00bcd4",background:"rgba(0,188,212,.08)",color:"#00bcd4"}} onClick={()=>setView("main")}>✅ Back to Board</button>
             </div>
@@ -860,23 +844,15 @@ function App(){
       <h1>Final Standings</h1>
       <div className="sub">MAKE THE CALL. CLOSE THE DEAL.</div>
       <div className="standings">
-        {sorted.map((t,i)=>{
-          const base=Math.floor(t.score/10)*20;
-          const bonus=i===0&&t.score>0?100:0;
-          const total=base+bonus;
-          return(
-            <div key={i} className={`standing-row ${i===0?"first":"other"}`} style={{animationDelay:`${i*.1}s`}}>
-              <div className="standing-left">
-                <div className="standing-rank" style={{color:i===0?"#00bcd4":i===1?"#5a8fa8":i===2?"#0072ce":"#3a5a6a"}}>{i===0?"🥇":i===1?"🥈":i===2?"🥉":`#${i+1}`}</div>
-                <div>
-                  <div className="standing-name">{t.team}</div>
-                  <div style={{fontSize:"13px",color:i===0?"#f59e0b":"#5a8fa8",fontWeight:600}}>${total}{i===0&&t.score>0?" (incl. $100 bonus)":""}</div>
-                </div>
-              </div>
-              <div className="standing-score" style={{color:i===0?"#00bcd4":"#5a8fa8"}}>{t.score} pts</div>
+        {sorted.map((t,i)=>(
+          <div key={i} className={`standing-row ${i===0?"first":"other"}`} style={{animationDelay:`${i*.1}s`}}>
+            <div className="standing-left">
+              <div className="standing-rank" style={{color:i===0?"#00bcd4":i===1?"#5a8fa8":i===2?"#0072ce":"#3a5a6a"}}>{i===0?"🥇":i===1?"🥈":i===2?"🥉":`#${i+1}`}</div>
+              <div className="standing-name">{t.team}</div>
             </div>
-          );
-        })}
+            <div className="standing-score" style={{color:i===0?"#00bcd4":"#5a8fa8"}}>{t.score} pts</div>
+          </div>
+        ))}
       </div>
       <div className="banker-final">
         <div className="label">THE BANKER'S FINAL WORDS</div>
